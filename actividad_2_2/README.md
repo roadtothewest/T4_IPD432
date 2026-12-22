@@ -13,12 +13,13 @@ source <Xilinx>/2025.2/Vivado/settings64.sh
 
 scripts/generar_core.sh build          # Verilog del core en build/verilog
 sim/simular.sh build/verilog           # opcional: RESULT: PASS
-vivado -mode batch -source scripts/implementar.tcl -tclargs build/verilog build/sistema 160    # ~7 min
+vivado -mode batch -source scripts/implementar.tcl -tclargs build/verilog build/sistema 160    # 7 a 9 min hasta el bitstream (i7-4790K)
 vivado -mode batch -source scripts/programar.tcl -tclargs build/sistema/coprocessor_top.bit
 ```
 
 En Matlab, desde `matlab/`: ajustar el puerto en `coprocessortesting.m` y correrlo.
 Se espera `readA_diff = readB_diff = dot_diff = 0` y `|euc_diff| <= 0.5` (eucDist se redondea al entero).
+Prueba completa (204 pares de vectores, ~3 min): `pruebas_repetidas('<puerto>', 200)`.
 Display: resultado en decimal; con más de 8 dígitos alterna los primeros (con H) y los últimos 8.
 
 Latencia con ILA: `implementar.tcl` con salida `build/ila` y `ila` como último argumento; luego
