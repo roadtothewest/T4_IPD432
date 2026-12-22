@@ -1,0 +1,5 @@
+# Archivos que genera Vivado al ejecutarse
+.Xil/
+vivado*.log
+vivado*.jou
+vivado*.str
