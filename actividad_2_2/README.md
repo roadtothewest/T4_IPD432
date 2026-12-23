@@ -7,22 +7,30 @@ eucDist y dotProd sobre vectores de 1024 elementos de 10 bits, por UART, en la N
 
 Vitis y Vivado 2025.2. Rutas sin espacios.
 
-```
-source <Xilinx>/2025.2/Vitis/settings64.sh
-source <Xilinx>/2025.2/Vivado/settings64.sh
+**1. Verilog del core**, en Vitis:
 
-scripts/generar_core.sh build          # Verilog del core en build/verilog
-sim/simular.sh build/verilog           # opcional: RESULT: PASS
-vivado -mode batch -source scripts/implementar.tcl -tclargs build/verilog build/sistema 160    # 7 a 9 min hasta el bitstream (i7-4790K)
+- Crear un componente HLS con `hls/coproc.cpp` y el testbench `hls/tb_coproc.cpp`: top `coproc`, part `xc7a100tcsg324-1`, reloj de 10 ns y flujo **Vivado IP** (Vitis Kernel cambia las interfaces).
+- C Synthesis > Run: 27 ciclos, 128 DSP, 6578 FF, 15409 LUT. El Verilog queda en `<componente>/<componente>/hls/syn/verilog`.
+- Opcional: C Simulation (~1 min, 0 errores). Para C/RTL Cosimulation, agregar antes `-DPASO=8192` a los CFLAGS del testbench (`tb.cflags`), que lo acorta.
+
+O bien, con bash y `settings64.sh` de Vitis cargado: `scripts/generar_core.sh build` deja el mismo Verilog en `build/verilog`.
+
+**2. Sistema**, desde esta carpeta y con `settings64.sh` (o `.bat`) de Vivado cargado:
+
+```
+vivado -mode batch -source scripts/implementar.tcl -tclargs <verilog> build/sistema 160    # 7 a 9 min hasta el bitstream (i7-4790K)
 vivado -mode batch -source scripts/programar.tcl -tclargs build/sistema/coprocessor_top.bit
+sim/simular.sh <verilog>               # opcional, bash: RESULT: PASS
 ```
 
-En Matlab, desde `matlab/`: ajustar el puerto en `coprocessortesting.m` y correrlo.
+Con `166.7` en lugar de `160` no cumple timing (WNS −0,07 ns, Sección V-B del informe).
+
+**3. Prueba en Matlab**, desde `matlab/`: ajustar el puerto en `coprocessortesting.m` y correrlo.
 Se espera `readA_diff = readB_diff = dot_diff = 0` y `|euc_diff| <= 0.5` (eucDist se redondea al entero).
 Prueba completa (204 pares de vectores, ~3 min): `pruebas_repetidas('<puerto>', 200)`.
 Display: resultado en decimal; con más de 8 dígitos alterna los primeros (con H) y los últimos 8.
 
-Latencia con ILA: `implementar.tcl` con salida `build/ila` y `ila` como último argumento; luego
+**4. Latencia con ILA**: `implementar.tcl` con salida `build/ila` y `ila` como último argumento; luego
 `vivado -mode batch -source scripts/medir_ila.tcl -tclargs build/ila` y, al ver "ILA armado", correr `coprocessortesting.m`.
 
 ## Diseño final
@@ -37,3 +45,5 @@ Latencia con ILA: `implementar.tcl` con salida `build/ila` y `ila` como último 
 | Throughput, 160 MHz / (latencia + 1) | 6,2 Mop/s | 8,9 Mop/s |
 
 Sistema (post-implementación): 6707 LUT, 3942 FF, 128 DSP, 0 BRAM. Core: 6444, 3549, 128, 0.
+
+Las Tablas IV y V del informe son de la exploración; aquí solo están las fuentes del diseño final.

@@ -26,17 +26,17 @@ clock=10ns
 CFG
 }
 config hls_config.cfg ""
-config cosim_config.cfg "-DCORTO"
+config cosim_config.cfg "-DPASO=8192"
 
 for paso in "$@"; do
     [ "$paso" = csim ] && vitis-run --mode hls --csim --config hls_config.cfg --work_dir coproc > csim.log 2>&1 \
-        && grep comprobaciones csim.log
+        && grep errores csim.log
 done
 v++ -c --mode hls --config hls_config.cfg --work_dir coproc > sintesis.log 2>&1
 rm -rf "$S/verilog"; cp -r coproc/hls/syn/verilog "$S/verilog"
 echo "Verilog en $S/verilog   Reporte: $C/coproc/hls/syn/report/csynth.rpt"
 for paso in "$@"; do
     [ "$paso" = cosim ] && vitis-run --mode hls --cosim --config cosim_config.cfg --work_dir coproc > cosim.log 2>&1 \
-        && grep -E "comprobaciones|co-simulation finished" cosim.log
+        && grep -E "[0-9]+ errores|co-simulation finished" cosim.log
 done
 exit 0
