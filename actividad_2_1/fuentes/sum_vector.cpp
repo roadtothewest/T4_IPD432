@@ -1,17 +1,10 @@
-// sum_vector.cpp - Actividad 2.1: Listing 1 del enunciado.
-//
-// Los factores de los pragmas son macros para que todas las configuraciones usen este mismo
-// archivo: cada componente HLS los define en su hls_config.cfg,
-//   syn.cflags=-DU_F=YYY -DP_F=XXX
-// Sin cflags, ambos valen 1 (configuración base).
-
-#define N 64        // elementos del vector x
-
+// Suma de los 64 elementos de x (Listing 1 del enunciado)
+#define N 64
 #ifndef U_F
-#define U_F 1       // factor de UNROLL (YYY)
+#define U_F 1       // factor de UNROLL
 #endif
 #ifndef P_F
-#define P_F 1       // factor de ARRAY_PARTITION (XXX)
+#define P_F 1       // factor de ARRAY_PARTITION
 #endif
 
 void sum_vector_elements(int *res, char x[N]) {

@@ -13,7 +13,7 @@ start_gui
 foreach cfg [lrange $argv 2 end] {
     lassign [split $cfg :] U P
     create_project -in_memory -part xc7a100tcsg324-1
-    read_verilog [glob $ws/u${U}_p${P}/sum_vector_elements/hls/syn/verilog/*.v]
+    read_verilog [glob $ws/u${U}_p${P}/*/hls/syn/verilog/*.v]
     synth_design -rtl -top sum_vector_elements -name elab_u${U}_p${P}
     show_schematic [concat [get_cells] [get_ports]]
     write_schematic -format pdf -orientation landscape -force $out/u${U}_p${P}.pdf

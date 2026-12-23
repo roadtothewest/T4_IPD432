@@ -3,7 +3,7 @@
 # Uso:   vivado -mode batch -source scripts/vivado_2_1.tcl -tclargs <workspace> <salida> U:P ...
 #   ej.: vivado -mode batch -source scripts/vivado_2_1.tcl -tclargs ~/IPD432/T4/vitis_ws vivado_2_1 8:32
 #
-# Por cada configuración lee el Verilog de <workspace>/u<U>_p<P>/sum_vector_elements/hls/syn/verilog,
+# Por cada configuración lee el Verilog de <workspace>/u<U>_p<P>/*/hls/syn/verilog,
 # fija un reloj de 10 ns en ap_clk y corre el flujo por defecto del modo proyecto
 # (synth, opt, place, phys_opt, route). La síntesis es out-of-context: el core no tiene pines
 # asignados, porque con P >= 8 sus puertos ap_memory superan las 210 E/S del encapsulado.
@@ -24,7 +24,7 @@ foreach cfg [lrange $argv 2 end] {
     puts $f {create_clock -period 10.000 -name ap_clk [get_ports ap_clk]}
     close $f
 
-    read_verilog [glob $ws/u${U}_p${P}/sum_vector_elements/hls/syn/verilog/*.v]
+    read_verilog [glob $ws/u${U}_p${P}/*/hls/syn/verilog/*.v]
     read_xdc -mode out_of_context $xdc
 
     synth_design -top sum_vector_elements -part $part -mode out_of_context
