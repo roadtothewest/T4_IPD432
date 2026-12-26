@@ -23,7 +23,7 @@ vivado -mode batch -source scripts/programar.tcl -tclargs build/sistema/coproces
 sim/simular.sh <verilog>               # opcional, bash: RESULT: PASS
 ```
 
-Con `166.7` en lugar de `160` no cumple timing (WNS −0,07 ns, Sección V-B del informe).
+Con `166.7` en lugar de `160` no cumple timing (WNS −0,07 ns).
 
 **3. Prueba en Matlab**, desde `matlab/`: ajustar el puerto en `coprocessortesting.m` y correrlo.
 Se espera `readA_diff = readB_diff = dot_diff = 0` y `|euc_diff| <= 0.5` (eucDist se redondea al entero).
@@ -46,4 +46,4 @@ Display: resultado en decimal; con más de 8 dígitos alterna los primeros (con 
 
 Sistema (post-implementación): 6707 LUT, 3942 FF, 128 DSP, 0 BRAM. Core: 6444, 3549, 128, 0.
 
-Las Tablas IV y V del informe son de la exploración; aquí solo están las fuentes del diseño final.
+El repositorio incluye solo las fuentes del diseño final.

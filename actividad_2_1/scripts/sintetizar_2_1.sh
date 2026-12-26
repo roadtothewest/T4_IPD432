@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# sintetizar_2_1.sh - Síntesis C de las configuraciones de la Tabla I (actividad 2.1).
+# sintetizar_2_1.sh - Síntesis C de las configuraciones de la actividad 2.1.
 #
 # Uso:   scripts/sintetizar_2_1.sh <workspace> [U:P[:T] ...]
 #   ej.: scripts/sintetizar_2_1.sh ~/IPD432/T4/vitis_ws 8:16 32:32:5
-# T es el período en ns (10 si se omite). Sin lista, corre las 16 de la Tabla I a 10 ns.
+# T es el período en ns (10 si se omite). Sin lista, corre las 16 a 10 ns.
 # Barrido de reloj: scripts/sintetizar_2_1.sh <workspace> 32:32:5 32:32:15 32:32:30
 #
 # Por cada configuración crea en <workspace> el componente HLS u<U>_p<P>, con los mismos dos
