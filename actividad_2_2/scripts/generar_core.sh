@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # generar_core.sh <salida> [csim] [cosim] - Genera el Verilog del core con Vitis HLS (10 ns).
 # Deja el componente en <salida>/coproc_hls y copia el Verilog a <salida>/verilog.
-#   csim:  además corre el testbench en C (exhaustivo).
+#   csim:  además corre el testbench en C.
 #   cosim: además co-simula el RTL (subconjunto del testbench).
 # Requiere:  source <instalación>/2025.2/Vitis/settings64.sh
 set -euo pipefail

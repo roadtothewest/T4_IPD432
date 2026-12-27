@@ -21,7 +21,7 @@ void coproc(ap_uint<4> op, ap_uint<1> sel, ap_uint<10> addr, dato_t din,
         ap_uint<30> suma = 0;
         SUMA: for (int i = 0; i < N; i += U) {
 #pragma HLS PIPELINE II=1
-            int parcial = 0;                // separada de suma para lograr II = 1
+            int parcial = 0;                // separada de suma: menor período en Vivado
             for (int j = 0; j < U; j++) {
 #pragma HLS UNROLL
                 int d = A[i + j] - B[i + j];

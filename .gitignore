@@ -3,3 +3,7 @@
 vivado*.log
 vivado*.jou
 vivado*.str
+clockInfo.txt
+
+# Carpeta de salida de los scripts
+build/
