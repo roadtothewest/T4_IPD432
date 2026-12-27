@@ -36,7 +36,8 @@ Display: resultado en decimal; con más de 8 dígitos alterna los primeros (con 
 ## Diseño final
 
 - `ARRAY_PARTITION cyclic factor=64` y `UNROLL` de 128: 128 elementos por ciclo, 2 lecturas por banco. Con 256 no alcanzan las DSP y la latencia en tiempo empeora.
-- `PIPELINE II=1`, período objetivo de 10 ns: la menor latencia en tiempo tras implementar.
+- `PIPELINE II=1`: una iteración por ciclo. Vitis ya lo lograba sin el pragma, que solo lo deja explícito.
+- Período objetivo de 10 ns: la menor latencia en tiempo tras implementar.
 - 160 MHz, WNS +0,12 ns.
 
 | | eucDist | dotProd |

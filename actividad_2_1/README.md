@@ -16,7 +16,7 @@ vivado -source scripts/elaborar_2_1.tcl -tclargs <ws> 8:8                       
 vivado -mode tcl -source scripts/esquematicos_2_1.tcl -tclargs <ws> <salida> 8:8  # esquemático a PDF
 ```
 
-Los tres reciben U:P; el primero y el último aceptan varias, por ejemplo `1:1 8:1 8:32 16:1 16:32 32:1 32:32`.
+Los tres reciben U:P; el primero y el último aceptan varias, por ejemplo `1:1 8:1 16:32 32:32`.
 Variante `cyclic`: cambiar `type=block` por `type=cyclic` en `sum_vector.cpp` y usar otro `<ws>`.
 
 ## Todas las síntesis de una vez (bash)
